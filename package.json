@@ -5,6 +5,7 @@
   "scripts": {
     "predev": "tsx src/db/init.ts",
     "dev": "next dev",
+    "dev:cv": "node scripts/run-with-private-cv.mjs dev",
     "prebuild": "tsx src/db/init.ts",
     "build": "next build",
     "start": "next start",

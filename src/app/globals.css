@@ -12,6 +12,7 @@
   --muted: #f1f5f9;
   --muted-foreground: #64748b;
   --border: #e2e8f0;
+  --cv-notch-color: #eef3f9;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -27,6 +28,7 @@
     --muted: #1e293b;
     --muted-foreground: #94a3b8;
     --border: #1e293b;
+    --cv-notch-color: #132238;
   }
 }
 
@@ -52,8 +54,22 @@ body {
 }
 
 @media print {
+  @page {
+    size: A4;
+    margin: 7mm;
+  }
+
+  :root {
+    --cv-notch-color: #eef3f9;
+  }
+
   body {
     background: white !important;
     color: black !important;
+  }
+
+  .cv-print-exact {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 }

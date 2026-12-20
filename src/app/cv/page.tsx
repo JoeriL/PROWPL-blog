@@ -1,19 +1,37 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { getInternshipStats, getInternshipGoals } from "@/lib/actions";
+import { getCvPrivateFields } from "@/lib/cv-private";
 import { ResumeView } from "@/components/ResumeView";
 
 export const metadata = {
-  title: "Mijn CV & Stage Portfolio | Joeri L. - Aertssen NV",
+  title: "Mijn CV & Stage Portfolio | Joeri Lommers - Aertssen NV",
   description:
-    "Curriculum Vitae en overzicht van verworven technische vaardigheden, C#, Azure, Next.js, SQLite, Drizzle ORM en realisaties tijdens de stage bij Aertssen NV.",
+    "Bekijk twee versies van het CV van Joeri Lommers: het Stage Portfolio CV en het gecombineerde Fusion CV.",
 };
 
-export default async function CvPage() {
+async function CvContent() {
+  // Defer to request time so CV_INCLUDE_PRIVATE and private .env fields
+  // are never baked into a static/cached build.
+  await connection();
+
   const [stats, goals] = await Promise.all([
     getInternshipStats(),
     getInternshipGoals(),
   ]);
 
+  const privateFields = getCvPrivateFields();
+
+  return (
+    <ResumeView
+      stats={stats}
+      goals={goals}
+      privateFields={privateFields}
+    />
+  );
+}
+
+export default function CvPage() {
   return (
     <Suspense
       fallback={
@@ -25,7 +43,7 @@ export default async function CvPage() {
         </div>
       }
     >
-      <ResumeView stats={stats} goals={goals} />
+      <CvContent />
     </Suspense>
   );
 }
