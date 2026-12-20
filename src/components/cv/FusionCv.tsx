@@ -72,6 +72,18 @@ const FRONTEND_DATA_DEVOPS_SKILLS = [
   "Microsoft Office",
 ];
 
+const AI_WORKFLOW_SKILLS = [
+  "Gemini App",
+  "Antigravity CLI",
+  "Custom Agents",
+  "Rules",
+  "Skills",
+  "Workflows",
+  "MCP-servers",
+  "Plugins",
+  "Prompt Engineering",
+];
+
 const SOFT_SKILLS = [
   "Samenwerken",
   "Probleemoplossend denken",
@@ -110,7 +122,7 @@ export function FusionCv({ privateFields }: FusionCvProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-[260px_1fr] print:grid-cols-[212px_1fr]">
           {/* LEFT SIDEBAR */}
-          <aside className="cv-print-exact relative bg-[#eef3f9] dark:bg-[#132238] print:bg-[#eef3f9] px-6 py-7 space-y-5 print:px-4 print:py-4 print:space-y-3 border-b md:border-b-0 md:border-r border-[#d5e2f0] dark:border-slate-700/80 print:border-[#d5e2f0] md:rounded-br-[42px] print:rounded-br-[28px]">
+          <aside className="cv-print-exact relative bg-[#eef3f9] dark:bg-[#132238] print:bg-[#eef3f9] px-6 py-7 space-y-5 print:px-4 print:py-3 print:space-y-3 border-b md:border-b-0 md:border-r border-[#d5e2f0] dark:border-slate-700/80 print:border-[#d5e2f0] md:rounded-br-[42px] print:rounded-br-[28px]">
             {/* Curved inner corner notch matching original PDF silhouette */}
             <div
               aria-hidden="true"
@@ -271,7 +283,7 @@ export function FusionCv({ privateFields }: FusionCvProps) {
           </aside>
 
           {/* RIGHT MAIN COLUMN */}
-          <main className="px-6 sm:px-9 py-7 sm:py-8 space-y-6 print:px-5 print:py-4 print:space-y-3">
+          <main className="px-6 sm:px-9 py-7 sm:py-8 space-y-6 print:px-5 print:py-3 print:space-y-2.5">
             {/* Stacked Bold Name Header */}
             <header className="pl-3.5 border-l-4 border-[#0284c7]">
               <h1 className="text-3xl sm:text-[40px] print:text-[32px] font-black uppercase tracking-[0.03em] leading-[0.98] print:leading-[0.94] text-[#0f2942] dark:text-white print:text-[#0f2942]">
@@ -460,21 +472,21 @@ export function FusionCv({ privateFields }: FusionCvProps) {
             </section>
 
             {/* VAARDIGHEDEN */}
-            <section className="space-y-2.5 print:space-y-1.5">
+            <section className="space-y-2.5 print:space-y-1">
               <h2 className="text-xs print:text-[10.5px] font-extrabold uppercase tracking-[0.09em] text-[#0f2942] dark:text-white print:text-[#0f2942] pb-1 print:pb-0.5 border-b-2 border-[#0284c7]">
                 Vaardigheden
               </h2>
 
-              <div className="space-y-2.5 print:space-y-1.5">
+              <div className="space-y-2.5 print:space-y-1">
                 <div>
-                  <h3 className="text-[10.5px] print:text-[9.5px] font-bold text-[#0f2942] dark:text-slate-200 print:text-[#0f2942] mb-1.5 print:mb-1">
+                  <h3 className="text-[10.5px] print:text-[9.5px] font-bold text-[#0f2942] dark:text-slate-200 print:text-[#0f2942] mb-1.5 print:mb-0.5">
                     Backend, Cloud &amp; 3D/VR
                   </h3>
-                  <div className="flex flex-wrap gap-1.5 print:gap-1">
+                  <div className="flex flex-wrap gap-1.5 print:gap-[3px]">
                     {BACKEND_CLOUD_VR_SKILLS.map((skill) => (
                       <span
                         key={skill}
-                        className="cv-print-exact text-[10px] print:text-[8.75px] font-semibold text-[#0369a1] dark:text-sky-300 print:text-[#0369a1] bg-[#e0f2fe] dark:bg-sky-500/15 print:bg-[#e0f2fe] border border-[#bae6fd] dark:border-sky-500/30 print:border-[#bae6fd] px-2 py-0.5 print:px-1.5 print:py-[1px] rounded-[5px]"
+                        className="cv-print-exact text-[10px] print:text-[8.5px] font-semibold text-[#0369a1] dark:text-sky-300 print:text-[#0369a1] bg-[#e0f2fe] dark:bg-sky-500/15 print:bg-[#e0f2fe] border border-[#bae6fd] dark:border-sky-500/30 print:border-[#bae6fd] px-2 py-0.5 print:px-[5px] print:py-[1px] rounded-[5px]"
                       >
                         {skill}
                       </span>
@@ -483,14 +495,14 @@ export function FusionCv({ privateFields }: FusionCvProps) {
                 </div>
 
                 <div>
-                  <h3 className="text-[10.5px] print:text-[9.5px] font-bold text-[#0f2942] dark:text-slate-200 print:text-[#0f2942] mb-1.5 print:mb-1">
+                  <h3 className="text-[10.5px] print:text-[9.5px] font-bold text-[#0f2942] dark:text-slate-200 print:text-[#0f2942] mb-1.5 print:mb-0.5">
                     Frontend, Data &amp; DevOps
                   </h3>
-                  <div className="flex flex-wrap gap-1.5 print:gap-1">
+                  <div className="flex flex-wrap gap-1.5 print:gap-[3px]">
                     {FRONTEND_DATA_DEVOPS_SKILLS.map((skill) => (
                       <span
                         key={skill}
-                        className="cv-print-exact text-[10px] print:text-[8.75px] font-semibold text-[#0369a1] dark:text-sky-300 print:text-[#0369a1] bg-[#e0f2fe] dark:bg-sky-500/15 print:bg-[#e0f2fe] border border-[#bae6fd] dark:border-sky-500/30 print:border-[#bae6fd] px-2 py-0.5 print:px-1.5 print:py-[1px] rounded-[5px]"
+                        className="cv-print-exact text-[10px] print:text-[8.5px] font-semibold text-[#0369a1] dark:text-sky-300 print:text-[#0369a1] bg-[#e0f2fe] dark:bg-sky-500/15 print:bg-[#e0f2fe] border border-[#bae6fd] dark:border-sky-500/30 print:border-[#bae6fd] px-2 py-0.5 print:px-[5px] print:py-[1px] rounded-[5px]"
                       >
                         {skill}
                       </span>
@@ -499,14 +511,30 @@ export function FusionCv({ privateFields }: FusionCvProps) {
                 </div>
 
                 <div>
-                  <h3 className="text-[10.5px] print:text-[9.5px] font-bold text-[#0f2942] dark:text-slate-200 print:text-[#0f2942] mb-1.5 print:mb-1">
+                  <h3 className="text-[10.5px] print:text-[9.5px] font-bold text-[#0f2942] dark:text-slate-200 print:text-[#0f2942] mb-1.5 print:mb-0.5">
+                    AI-tools &amp; Agentic Workflows
+                  </h3>
+                  <div className="flex flex-wrap gap-1.5 print:gap-[3px]">
+                    {AI_WORKFLOW_SKILLS.map((skill) => (
+                      <span
+                        key={skill}
+                        className="cv-print-exact text-[10px] print:text-[8.5px] font-semibold text-[#0369a1] dark:text-sky-300 print:text-[#0369a1] bg-[#e0f2fe] dark:bg-sky-500/15 print:bg-[#e0f2fe] border border-[#bae6fd] dark:border-sky-500/30 print:border-[#bae6fd] px-2 py-0.5 print:px-[5px] print:py-[1px] rounded-[5px]"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="text-[10.5px] print:text-[9.5px] font-bold text-[#0f2942] dark:text-slate-200 print:text-[#0f2942] mb-1.5 print:mb-0.5">
                     Persoonlijke Vaardigheden &amp; Soft Skills
                   </h3>
-                  <div className="flex flex-wrap gap-1.5 print:gap-1">
+                  <div className="flex flex-wrap gap-1.5 print:gap-[3px]">
                     {SOFT_SKILLS.map((skill) => (
                       <span
                         key={skill}
-                        className="cv-print-exact text-[10px] print:text-[8.75px] font-semibold text-slate-700 dark:text-slate-200 print:text-slate-700 bg-slate-100 dark:bg-slate-800/80 print:bg-slate-100 border border-slate-300/80 dark:border-slate-700 print:border-slate-300 px-2 py-0.5 print:px-1.5 print:py-[1px] rounded-[5px]"
+                        className="cv-print-exact text-[10px] print:text-[8.5px] font-semibold text-slate-700 dark:text-slate-200 print:text-slate-700 bg-slate-100 dark:bg-slate-800/80 print:bg-slate-100 border border-slate-300/80 dark:border-slate-700 print:border-slate-300 px-2 py-0.5 print:px-[5px] print:py-[1px] rounded-[5px]"
                       >
                         {skill}
                       </span>
